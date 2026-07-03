@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bibliotech | Dashboard</title>
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --primary: #5a67d8;
+            --primary-hover: #4c51bf;
+            --danger: #e53e3e;
+            --danger-hover: #c53030;
+            --text-main: #2d3748;
+            --text-muted: #718096;
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            padding: 2rem;
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .dashboard {
+            width: 100%;
+            max-width: 1200px;
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 900px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #4a5568;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #4a5568;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(90, 103, 216, 0.15);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 1.5rem;
+            padding-top: 0.25rem;
+        }
+
+        .radio-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .radio-label input {
+            accent-color: var(--primary);
+            width: 18px;
+            height: 18px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-refresh {
+            background: #edf2f7;
+            color: #4a5568;
+            margin-bottom: 1rem;
+        }
+
+        .btn-refresh:hover {
+            background: #e2e8f0;
+        }
+
+        .btn-delete {
+            background: #fff5f5;
+            color: var(--danger);
+            border: 1px solid #fed7d7;
+            padding: 0.4rem 0.75rem;
+            font-size: 0.85rem;
+            border-radius: 6px;
+            width: auto;
+        }
+
+        .btn-delete:hover {
+            background: var(--danger);
+            color: white;
+        }
+
+        .book-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            max-height: 600px;
+            overflow-y: auto;
+            padding-right: 0.5rem;
+        }
+
+        .book-item {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .book-info h4 {
+            font-size: 1.1rem;
+            color: var(--text-main);
+            margin-bottom: 0.25rem;
+        }
+
+        .book-meta {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.15rem 0.5rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .badge-success { background: #c6f6d5; color: #22543d; }
+        .badge-danger { background: #fed7d7; color: #742a2a; }
+        .badge-category { background: #e2e8f0; color: #4a5568; }
+
+        .book-desc {
+            font-size: 0.9rem;
+            color: #4a5568;
+            line-height: 1.4;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard">
+        <!-- Input Form Section -->
+        <div class="card">
+            <h2 class="card-title">📖 Add New Book</h2>
+            <form id="bookForm">
+                <div class="form-group">
+                    <label for="bookId">Book ID</label>
+                    <input type="text" id="bookId" class="form-control" placeholder="e.g., BK-102" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="bookName">Book Title</label>
+                    <input type="text" id="bookName" class="form-control" placeholder="e.g., The Hobbit" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="authorName">Author Name</label>
+                    <input type="text" id="authorName" class="form-control" placeholder="e.g., J.R.R. Tolkien" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <select id="category" class="form-control" required>
+                        <option value="" disabled selected>Select Category</option>
+                        <option value="Fiction">Fiction</option>
+                        <option value="Non-Fiction">Non-Fiction</option>
+                        <option value="Technology">Technology</option>
+                        <option value="Design">Design</option>
+                        <option value="Science">Science</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Availability</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="availability" value="Yes" checked> 🟢 Available
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="availability" value="No"> 🔴 Reserved
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea id="description" class="form-control" placeholder="Brief summary or location notes..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary">➕ Add Book</button>
+            </form>
+        </div>
+
+        <!-- View Display Section -->
+        <div class="card">
+            <h2 class="card-title">📚 Library Catalog</h2>
+            <button id="viewBooksBtn" class="btn btn-refresh">🔄 View / Refresh Books</button>
+            <div id="catalogList" class="book-list">
+                <!-- Books injected via Javascript -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const bookForm = document.getElementById('bookForm');
+            const viewBooksBtn = document.getElementById('viewBooksBtn');
+            const catalogList = document.getElementById('catalogList');
+
+            // Fetch and render book catalog
+            const fetchBooks = async () => {
+                try {
+                    const response = await fetch('/api/books');
+                    const books = await response.json();
+                    catalogList.innerHTML = '';
+
+                    if(books.length === 0) {
+                        catalogList.innerHTML = '<p style="color: var(--text-muted); text-align: center; padding: 2rem;">No books available in the catalog.</p>';
+                        return;
+                    }
+
+                    books.forEach(book => {
+                        const availabilityBadge = book.available === 'Yes' 
+                            ? '<span class="badge badge-success">Available</span>' 
+                            : '<span class="badge badge-danger">Reserved</span>';
+
+                        const bookItem = document.createElement('div');
+                        bookItem.className = 'book-item';
+                        bookItem.innerHTML = `
+                            <div class="book-info">
+                                <h4>${book.name}</h4>
+                                <div class="book-meta">
+                                    <span><strong>ID:</strong> ${book.id}</span>
+                                    <span><strong>By:</strong> ${book.author}</span>
+                                    <span class="badge badge-category">${book.category}</span>
+                                    ${availabilityBadge}
+                                </div>
+                                <p class="book-desc">${book.description || 'No description provided.'}</p>
+                            </div>
+                            <button class="btn btn-delete" onclick="deleteBook('${book.id}')">🗑️ Delete</button>
+                        `;
+                        catalogList.appendChild(bookItem);
+                    });
+                } catch (error) {
+                    console.error('Error fetching catalog data:', error);
+                }
+            };
+
+            // Handle submission of new book
+            bookForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                const payload = {
+                    id: document.getElementById('bookId').value,
+                    name: document.getElementById('bookName').value,
+                    author: document.getElementById('authorName').value,
+                    category: document.getElementById('category').value,
+                    available: document.querySelector('input[name="availability"]:checked').value,
+                    description: document.getElementById('description').value
+                };
+
+                try {
+                    const response = await fetch('/api/books', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    
+                    const result = await response.json();
+                    if (result.success) {
+                        alert(result.message);
+                        bookForm.reset();
+                        fetchBooks();
+                    } else {
+                        alert(result.message || 'Error occurred');
+                    }
+                } catch (error) {
+                    console.error('Submission failed:', error);
+                }
+            });
+
+            // Expose deleteBook function globally so the inline onclick works seamlessly
+            window.deleteBook = async (bookId) => {
+                if(!confirm(`Are you sure you want to delete Book ID ${bookId}?`)) return;
+                
+                try {
+                    const response = await fetch(`/api/books/${bookId}`, { method: 'DELETE' });
+                    const result = await response.json();
+                    alert(result.message);
+                    fetchBooks();
+                } catch (error) {
+                    console.error('Deletion error:', error);
+                }
+            };
+
+            // Event listener for manual tracking updates
+            viewBooksBtn.addEventListener('click', fetchBooks);
+
+            // Initial view generation on payload mount
+            fetchBooks();
+        });
+    </script>
+</body>
+</html>
